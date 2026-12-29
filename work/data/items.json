@@ -1,6 +1,6 @@
 {
   "generatedBy": "tools/extract_items.py",
-  "count": 300,
+  "count": 302,
   "missingNames": [],
   "items": [
     {
@@ -1666,6 +1666,29 @@
       "class": "LiquidItemInfo"
     },
     {
+      "id": "cookedanimalflesh",
+      "name": "烤熟的动物肉块",
+      "nameEn": "Cooked animal flesh",
+      "desc": "一块取自本地动物的烤肉。很普通，但至少不难吃。",
+      "descEn": "A seared piece of meat from a deceased animal, native to this planet. Basic, but not offensive.",
+      "category": "custom",
+      "weight": 0.75,
+      "value": 4,
+      "wearable": false,
+      "wearSlotId": null,
+      "usable": true,
+      "usableOnLimb": false,
+      "combineable": false,
+      "secret": false,
+      "tags": [
+        "cangetwet"
+      ],
+      "qualities": [
+        "meat"
+      ],
+      "class": "ItemInfo"
+    },
+    {
       "id": "cookies",
       "name": "饼干盒",
       "nameEn": "Box of cookies",
@@ -2179,6 +2202,27 @@
       "tags": [
         "cangetwet",
         "material"
+      ],
+      "qualities": [],
+      "class": "ItemInfo"
+    },
+    {
+      "id": "flare",
+      "name": "应急信号弹",
+      "nameEn": "Emergency flare",
+      "desc": "一种能照亮周围环境的轻型烟火装置。启用后信号弹会逐渐燃尽，无法中止。",
+      "descEn": "A lightweight pyrotechnic used for illuminating the environment. Once opened, the proccess cannot be stopped and the flare will slowly burn out.",
+      "category": "utility",
+      "weight": 0.5,
+      "value": 12,
+      "wearable": false,
+      "wearSlotId": null,
+      "usable": true,
+      "usableOnLimb": false,
+      "combineable": false,
+      "secret": false,
+      "tags": [
+        "belttool"
       ],
       "qualities": [],
       "class": "ItemInfo"
@@ -3432,7 +3476,7 @@
       "id": "mercscarf",
       "name": "雇佣兵围巾",
       "nameEn": "M.E.R.C. scarf",
-      "desc": "借由其中嵌入的芯片，这围巾能赋予佩戴者提供巨大的力量。它需要某种特殊的能量源，充能时间也很长...你一定要带着它，活着走出这洞穴。",
+      "desc": "借由其中嵌入的芯片，这围巾能赋予佩戴者巨大的力量。它需要某种特殊的能量源，充能时间也很长...你一定要带着它，活着走出这洞穴。",
       "descEn": "Provides immense power to the user via its implanted chips. It needs some kind of special power source, and a long while to charge... You need to make it out of this cave, with it, alive.",
       "category": "unobtainable",
       "weight": 0.2,
@@ -5650,8 +5694,7 @@
         "backflip"
       ],
       "qualities": [
-        "cutting",
-        "hammering"
+        "cutting"
       ],
       "class": "ItemInfo"
     },
@@ -5794,7 +5837,7 @@
       "desc": "非常原始的光源。虽然它能很好地照亮通路，但会被液体熄灭。你可以用火源来重新点燃它。",
       "descEn": "Extremely primitive lightsource. While it lights up the way pretty well, it will be put out by liquids. You can relight it with a flame source.",
       "category": "utility",
-      "weight": 0.8,
+      "weight": 0.5,
       "value": 6,
       "wearable": false,
       "wearSlotId": null,
@@ -5804,7 +5847,8 @@
       "secret": false,
       "tags": [
         "cangetwet",
-        "backflip"
+        "backflip",
+        "belttool"
       ],
       "qualities": [
         "firestarter"
@@ -5949,7 +5993,7 @@
       "wearSlotId": null,
       "usable": false,
       "usableOnLimb": true,
-      "combineable": false,
+      "combineable": true,
       "secret": false,
       "tags": [
         "medicine",

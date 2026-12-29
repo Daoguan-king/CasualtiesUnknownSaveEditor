@@ -9,6 +9,14 @@ export const LIQCAP: Record<string, {capacity: number; autoFill: boolean; hasDef
 export const LIQUIDS: any[] = D.liquids?.liquids || [];
 export const VESSELS: any = D.vessels || {};
 
+export type WikiCategory = {id: string; name: string; items: string[]};
+/* 物品分类：来自 wiki 物品分类清单（work/data/categories.json），每件物品恰好属于一类 */
+export const CATEGORIES: WikiCategory[] = D.categories?.categories || [];
+export const CATEGORY_OF: Record<string, string> = {};
+CATEGORIES.forEach(c => c.items.forEach(id => { CATEGORY_OF[id] = c.id; }));
+export const CATEGORY_ORDER: Record<string, number> = {};
+CATEGORIES.forEach((c, k) => { CATEGORY_ORDER[c.id] = k; });
+
 export const DB = {
   items: D.items?.items || [],
   itemById: {} as Record<string, any>,

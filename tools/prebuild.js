@@ -27,7 +27,8 @@ const data = {
   liquids: jd('liquids.json', {liquids: []}),
   liquidcapacity: jd('liquidcapacity.json', {items: {}}),
   vessels: jd('vessels.json', {}),
-  slots: jd('slots.json', {slots: []})
+  slots: jd('slots.json', {slots: []}),
+  categories: jd('categories.json', {categories: []})
 };
 
 const art = {ui: {}, user: {}, items: {}, iconSize: {}, missingIcons: []};
@@ -60,11 +61,19 @@ const itemIds = new Set(data.items.items.map(i => i.id));
 const TEX = {};
 for (const t of index) { if (t.ok === false) continue; if (!TEX[t.name]) TEX[t.name] = t; }
 let ICONS = {};
-try { ICONS = JSON.parse(fs.readFileSync(path.join(DATA, 'itemicons.json'), 'utf8')).icons || {}; }
-catch { console.warn('  ! 缺少 itemicons.json，退回同名匹配'); }
+let ICON_PIDS = {};
+try {
+  const ic = JSON.parse(fs.readFileSync(path.join(DATA, 'itemicons.json'), 'utf8'));
+  ICONS = ic.icons || {};
+  ICON_PIDS = ic.texturePathIds || {};
+} catch { console.warn('  ! 缺少 itemicons.json，退回同名匹配'); }
+/* 贴图名会重名（如 waterbottle 既有物品图标 6×12 也有一张 54×114 的同名图），
+   所以优先按 itemicons 解析出的 (file, pathId) 精确取件，退而同名匹配。 */
+const TEX_BY_ID = {};
+for (const t of index) { if (t.ok === false) continue; TEX_BY_ID[t.file + ':' + t.pathId] = t; }
 for (const id of itemIds) {
   const texName = ICONS[id] || id;
-  const t = TEX[texName];
+  const t = (ICON_PIDS[id] != null && TEX_BY_ID['res:' + ICON_PIDS[id]]) || TEX[texName];
   if (t) {
     const full = path.join(ROOT, 'work', 'art', t.path);
     art.items[id] = dataUri(full);

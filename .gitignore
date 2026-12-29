@@ -45,3 +45,6 @@ debug.log
 work/probe*/
 work/verify-*
 work/*.mjs
+work/decompile-*/
+work/data-bak/
+work/art/_view_*.png

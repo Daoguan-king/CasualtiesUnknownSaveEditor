@@ -26,7 +26,7 @@ import {useStore, store} from '../lib/store';
 import {
   DB, ART, HAND_SLOTS, SWATCHES, WATERCOMP, itemName, itemEn, itemDescRaw,
   liquidName, liquidColor, itemCapacity, isLiquidVessel, wearSlotName,
-  slotLabel, slotLimb
+  slotLabel, slotLimb, CATEGORIES, CATEGORY_OF, CATEGORY_ORDER
 } from '../lib/data';
 import {richNodes} from '../ui/rich';
 
@@ -317,6 +317,7 @@ export default function ItemsPanel() {
 
   const [q, setQ] = useState('');
   const [sort, setSort] = useState('name');
+  const [cat, setCat] = useState('all');   /* wiki 物品分类（'all' = 全部分类） */
   const [picked, setPicked] = useState<string | null>(null);
   const [condAdd, setCondAdd] = useState(100);
   const [target, setTarget] = useState('s0');
@@ -418,15 +419,22 @@ export default function ItemsPanel() {
   const filtered = useMemo(() => {
     const kw = q.trim().toLowerCase();
     let arr = DB.items.filter((d: any) =>
-      !kw || (d.name && d.name.includes(kw)) ||
+      (cat === 'all' || CATEGORY_OF[d.id] === cat) &&
+      (!kw || (d.name && d.name.includes(kw)) ||
       d.id.toLowerCase().includes(kw) ||
-      (d.nameEn && d.nameEn.toLowerCase().includes(kw)));
+      (d.nameEn && d.nameEn.toLowerCase().includes(kw))));
     if (sort === 'size') arr = arr.slice().sort((a: any, b: any) => (b.weight || 0) - (a.weight || 0));
     else if (sort === 'cat') arr = arr.slice().sort((a: any, b: any) =>
-      String(a.category).localeCompare(String(b.category)) || a.id.localeCompare(b.id));
+      ((CATEGORY_ORDER[CATEGORY_OF[a.id]] ?? 99) - (CATEGORY_ORDER[CATEGORY_OF[b.id]] ?? 99)) ||
+      String(a.name || a.id).localeCompare(String(b.name || b.id), 'zh'));
     else arr = arr.slice().sort((a: any, b: any) => a.id.localeCompare(b.id));
     return arr;
-  }, [q, sort]);
+  }, [q, sort, cat]);
+
+  const catOptions = [
+    {value: 'all', label: '全部分类 · ' + DB.items.length + ' 件'},
+    ...CATEGORIES.map((c: any) => ({value: c.id, label: c.name + ' · ' + c.items.length + ' 件'}))
+  ];
   const shown = filtered.slice(0, 400);
 
   const posOptions: any[] = [];
@@ -773,9 +781,16 @@ export default function ItemsPanel() {
             </VStack>
           </Group>
           <Group title="全部物品" count={'显示 ' + shown.length + ' / ' + DB.items.length}>
-            <HStack gap={2} vAlign="center">
+            <HStack gap={2} vAlign="center" width="100%">
+              <VStack gap={0} width="100%">
+                <Selector
+                  label="物品分类" isLabelHidden size="sm" width="100%"
+                  options={catOptions}
+                  value={cat} onChange={v => { if (v) setCat(String(v)); }}
+                />
+              </VStack>
               <Selector
-                label="排序" isLabelHidden size="sm" width={130}
+                label="排序" isLabelHidden size="sm" width={148}
                 options={[
                   {value: 'name', label: '按名字'},
                   {value: 'size', label: '按图标大小'},

@@ -36,11 +36,74 @@ const PANELS: Record<PanelId, () => JSX.Element> = {
   world: WorldPanel, settings: SettingsPanel, recipes: RecipesPanel, json: JsonPanel, export: ExportPanel
 };
 
-const SAVE_HINT = '…\\Orsoniks\\CasualtiesUnknown\\save.sv';
+const SAVE_HINT = 'C:\\Users\\<你>\\AppData\\LocalLow\\Orsoniks\\CasualtiesUnknown\\<存档槽>.sv';
 
 function fromHash(): PanelId {
   const h = (typeof location !== 'undefined' ? location.hash : '').replace(/^#/, '');
   return (PANEL_TITLES as Record<string, string>)[h] ? (h as PanelId) : 'overview';
+}
+
+/* 侧栏底部的存档路径：单行显示；内容超出栏宽时，鼠标移上去匀速滚到末尾来回循环，移开复位。
+   动画走 Web Animations API（不改全局 CSS），并尊重系统「减少动态效果」；键盘聚焦同样会滚动。 */
+function SavePath({text}: {text: string}) {
+  const viewRef = useRef<HTMLElement | null>(null);
+  const trackRef = useRef<HTMLElement | null>(null);
+  const anim = useRef<Animation | null>(null);
+
+  useEffect(() => {
+    const view = viewRef.current;
+    const track = trackRef.current;
+    if (!view || !track) return;
+    const stop = () => { anim.current?.cancel(); anim.current = null; };
+    const start = () => {
+      if (anim.current) return;
+      if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const dist = track.scrollWidth - view.clientWidth;
+      if (dist <= 1) return;
+      anim.current = track.animate(
+        [
+          {transform: 'translateX(0px)', offset: 0},
+          {transform: 'translateX(0px)', offset: 0.1},
+          {transform: 'translateX(-' + dist + 'px)', offset: 0.9},
+          {transform: 'translateX(-' + dist + 'px)', offset: 1}
+        ],
+        {duration: 2200 + dist * 28, iterations: Infinity, easing: 'linear'}
+      );
+    };
+    view.addEventListener('pointerenter', start);
+    view.addEventListener('pointerleave', stop);
+    view.addEventListener('focusin', start);
+    view.addEventListener('focusout', stop);
+    return () => {
+      stop();
+      view.removeEventListener('pointerenter', start);
+      view.removeEventListener('pointerleave', stop);
+      view.removeEventListener('focusin', start);
+      view.removeEventListener('focusout', stop);
+    };
+  }, [text]);
+
+  return (
+    <VStack
+      ref={viewRef as any}
+      width="100%"
+      gap={0}
+      data-save-path
+      aria-label={text}
+      style={{overflow: 'hidden', whiteSpace: 'nowrap'}}
+    >
+      <HStack
+        ref={trackRef as any}
+        gap={0}
+        width="max-content"
+        vAlign="center"
+        data-save-path-track
+        style={{willChange: 'transform'}}
+      >
+        <Text type="supporting" size="xs" color="secondary" textWrap="nowrap">{text}</Text>
+      </HStack>
+    </VStack>
+  );
 }
 
 export default function App() {
@@ -235,7 +298,7 @@ export default function App() {
             footer={
               <SideNavSection title="存档路径" isHeaderHidden>
                 <VStack gap={1} paddingInline={2} paddingBlock={1}>
-                  <Text type="supporting" size="xs" color="secondary" maxLines={1} hasTruncateTooltip>{SAVE_HINT}</Text>
+                  <SavePath text={SAVE_HINT} />
                 </VStack>
               </SideNavSection>
             }>

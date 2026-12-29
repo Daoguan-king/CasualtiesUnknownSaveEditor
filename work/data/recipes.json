@@ -1,6 +1,6 @@
 {
   "generatedBy": "tools/extract_recipes.py",
-  "count": 137,
+  "count": 140,
   "missingNames": [],
   "recipes": [
     {
@@ -7071,6 +7071,148 @@
           "name": "铁钉",
           "quality": "nails",
           "qualityAmount": 0.5,
+          "isLiquid": false,
+          "destroyItem": false,
+          "minimumCondition": 0.0
+        }
+      ],
+      "resultCondition": 1.0,
+      "resultIsLiquid": false,
+      "isRepair": false,
+      "dontDrainResultLiquid": false
+    },
+    {
+      "index": 137,
+      "int": 11,
+      "resultId": "flare",
+      "resultName": "应急信号弹",
+      "resultAmount": 1,
+      "category": "Utilities",
+      "ingredients": [
+        {
+          "id": "flammablepowder",
+          "amount": 2,
+          "name": "易燃粉末",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": false,
+          "destroyItem": true,
+          "minimumCondition": 0.0
+        },
+        {
+          "id": "scraptube",
+          "amount": 1,
+          "name": "废料管",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": false,
+          "destroyItem": true,
+          "minimumCondition": 0.0
+        },
+        {
+          "id": "plasticchunk",
+          "amount": 1,
+          "name": "塑料块",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": false,
+          "destroyItem": true,
+          "minimumCondition": 0.0
+        },
+        {
+          "id": "charcoal",
+          "amount": 1,
+          "name": "炭条",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": false,
+          "destroyItem": true,
+          "minimumCondition": 0.0
+        },
+        {
+          "id": "biochem",
+          "amount": 1,
+          "name": "生化流体",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": true,
+          "destroyItem": true,
+          "minimumCondition": 20.0
+        },
+        {
+          "id": null,
+          "amount": 1,
+          "name": "可捶打",
+          "quality": "hammering",
+          "qualityAmount": 1.0,
+          "isLiquid": false,
+          "destroyItem": false,
+          "minimumCondition": 0.0
+        }
+      ],
+      "resultCondition": 1.0,
+      "resultIsLiquid": false,
+      "isRepair": false,
+      "dontDrainResultLiquid": false
+    },
+    {
+      "index": 138,
+      "int": 1,
+      "resultId": "cookedanimalflesh",
+      "resultName": "烤熟的动物肉块",
+      "resultAmount": 1,
+      "category": "Food",
+      "ingredients": [
+        {
+          "id": null,
+          "amount": 1,
+          "name": "热源",
+          "quality": "heatsource",
+          "qualityAmount": 1.0,
+          "isLiquid": false,
+          "destroyItem": false,
+          "minimumCondition": 0.0
+        },
+        {
+          "id": "animalflesh",
+          "amount": 1,
+          "name": "动物肉块",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": false,
+          "destroyItem": true,
+          "minimumCondition": 0.2
+        }
+      ],
+      "resultCondition": 1.0,
+      "resultIsLiquid": false,
+      "isRepair": false,
+      "dontDrainResultLiquid": false
+    },
+    {
+      "index": 139,
+      "int": 1,
+      "resultId": "stonefruitopen",
+      "resultName": "石果",
+      "resultAmount": 1,
+      "category": "Materials",
+      "ingredients": [
+        {
+          "id": "stonefruitclosed",
+          "amount": 1,
+          "name": "闭合石果",
+          "quality": null,
+          "qualityAmount": null,
+          "isLiquid": false,
+          "destroyItem": true,
+          "minimumCondition": 0.0
+        },
+        {
+          "id": null,
+          "amount": 1,
+          "name": "可捶打",
+          "quality": "hammering",
+          "qualityAmount": 1.0,
           "isLiquid": false,
           "destroyItem": false,
           "minimumCondition": 0.0

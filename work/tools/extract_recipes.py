@@ -150,6 +150,7 @@ def parse_recipe_items(val):
             "isLiquid": False,
             "destroyItem": True,
             "noMaxCondition": False,
+            "specific": False,   # 1.0.2 起 RecipeItem 显式带 specific 布尔字段
         }
         ctor = re.match(r"new\s+RecipeItem\s*(\(([^)]*)\))?", el)
         if not ctor:
@@ -185,10 +186,12 @@ def parse_recipe_items(val):
                     item["noMaxCondition"] = v == "true"
                 elif name == "minimumCondition":  # 属性赋值优先于构造参数
                     item["minimumCondition"] = fnum(v)
+                elif name == "specific":  # 1.0.2：可显式指定 specific
+                    item["specific"] = v == "true"
                 else:
                     raise ValueError("unknown RecipeItem field: " + name)
         # Recipes.cs:4650-4652  有 specificId 的 item 在收尾循环里被置 specific = true
-        item["specific"] = bool(item["specificId"])
+        item["specific"] = item["specific"] or bool(item["specificId"])
         items.append(item)
     return items
 

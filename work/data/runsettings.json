@@ -1,6 +1,6 @@
 {
   "generatedBy": "tools/extract_runsettings.py",
-  "count": 51,
+  "count": 52,
   "labelConvention": "label = zh-CN.json.other['runset' + name]（RunSettingDisplay.cs:25 Locale.GetOther(\"runset\"+ass.name)）；desc = other['runset' + name + 'dsc']（RunSettingDisplay.cs:29）；dropdown 每个选项 = other['runset' + name + choice]（RunSettingDisplay.cs:78）；Locale.GetOther 即 GetString(str,3) 查 currentLang.other 表，缺失时游戏回显原键（Locale.cs:103-108），本文件遇缺失写 null、不编造。",
   "settings": [
     {
@@ -174,6 +174,20 @@
       "max": 50.0,
       "wholeNum": true,
       "postfix": "'C",
+      "options": null,
+      "optionsLabels": null,
+      "divider": null,
+      "class": "RunSettingFloat"
+    },
+    {
+      "key": "eldercount",
+      "type": "float",
+      "label": "第五层的高危敌人数量",
+      "desc": "在第5层中，生成的棘背兽长老数量。",
+      "min": 0.0,
+      "max": 12.0,
+      "wholeNum": true,
+      "postfix": null,
       "options": null,
       "optionsLabels": null,
       "divider": null,

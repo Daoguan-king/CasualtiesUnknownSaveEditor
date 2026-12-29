@@ -99,6 +99,10 @@ def decode_item(data):
         battery = read_pptr(data, pos); pos += 12
         decay_multiplier = struct.unpack_from("<f", data, pos)[0]; pos += 4
         current_chunk = read_pptr(data, pos); pos += 12
+        # 1.0.2 在 currentChunk 之后新增了 [HideInInspector] public string nameAppend
+        name_append, pos = read_string(data, pos)
+        if name_append is None:
+            return None, "truncated nameAppend"
     except (struct.error, IndexError) as exc:
         return None, "truncated: %s" % exc
     if pos != len(data):
@@ -115,6 +119,7 @@ def decode_item(data):
         "battery": battery,
         "decayMultiplier": decay_multiplier,
         "currentChunk": current_chunk,
+        "nameAppend": name_append,
         "size": len(data),
     }, None
 
@@ -263,6 +268,7 @@ def main():
         return None, "no SpriteRenderer on the prefab or one level of children"
 
     icons = {}
+    texture_path_ids = {}
     evidence = {}
     missing = []
     missing_reasons = {}
@@ -305,6 +311,7 @@ def main():
                                                         os.path.relpath(INDEX, ROOT).replace(os.sep, "/")))
             continue
         icons[item_id] = rec["texture"]
+        texture_path_ids[item_id] = rec["texturePathID"]
         evidence[item_id] = ("Item(%d) @ GameObject '%s'(%d) -> SpriteRenderer(%d) -> "
                              "Sprite('%s' %d)%s -> Texture2D('%s' %d) %dx%d"
                              % (rec["componentPathID"], rec["goName"], rec["goPathID"],
@@ -338,6 +345,7 @@ def main():
         "generatedBy": "work/tools/extract_itemicons.py",
         "count": len(table),
         "icons": icons,
+        "texturePathIds": texture_path_ids,
         "missing": missing,
         "evidence": evidence,
         "missingReasons": missing_reasons,
